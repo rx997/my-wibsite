@@ -1,0 +1,796 @@
+<style>
+
+
+
+
+        /* ==================== বেসিক রিসেট ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            padding-top: 135px;
+        }
+
+        /* ==================== ১. হেডার ও ন্যাভবার স্টাইল ==================== */
+        .header-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            gap: 20px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            border: 3px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            position: relative;
+            color: #000000;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border: 1px solid #000000;
+            border-radius: 50%;
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1;
+            color: #000000;
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            font-weight: bold;
+            margin-top: 2px;
+            color: #000000;
+        }
+
+        .logo-text span {
+            font-size: 9px;
+            display: block;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #555555;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 420px;
+            border: 2px solid #007bff;
+            border-radius: 25px;
+            padding: 2px 2px 2px 15px;
+            background-color: #fff;
+        }
+
+        .search-bar input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .search-bar button {
+            background-color: #007bff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
+        .auth-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .auth-links a {
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .btn-login { color: #d93838; }
+        .divider { color: #666; font-size: 14px; }
+        .btn-register { color: #1b7343; }
+
+        .icon-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-badge {
+            position: relative;
+            color: #555;
+            font-size: 22px;
+        }
+
+        .icon-badge .badge {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background-color: #d93838;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .sub-navbar {
+            background: linear-gradient(90deg, #243e56 0%, #1a2e40 100%);
+            padding: 8px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            gap: 15px;
+        }
+
+        .category-btn {
+            background-color: #0091b5;
+            color: #ffffff;
+            padding: 10px 22px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .social-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: #0091b5;
+            font-size: 16px;
+        }
+
+        /* ==================== ২. প্রিমিয়াম ব্যানার স্লাইডার সেকশন ==================== */
+        .premium-slider-section {
+            max-width: 1200px;
+            margin: 40px auto 20px auto;
+            padding: 0 20px;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .slider-container {
+            width: 100%;
+            position: relative;
+            background-color: #0d0d0d;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .premium-slide {
+            display: none;
+            grid-template-columns: 1.2fr 1fr;
+            min-height: 520px;
+            animation: fadeAnimation 0.5s ease-in-out;
+        }
+
+        #slide1 { display: grid; }
+
+        .slide-left-content {
+            padding: 30px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            z-index: 2;
+        }
+
+        .slide-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 15px;
+            gap: 20px;
+        }
+
+        .premium-title {
+            color: #c99b53;
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        .premium-subtitle {
+            color: #a6a6a6;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .premium-offer-box {
+            border: 1.5px solid #c99b53;
+            border-radius: 8px;
+            padding: 8px 20px;
+            background-color: rgba(26, 26, 26, 0.6);
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .premium-offer-box .flat-lbl { color: #ffffff; font-size: 12px; font-weight: 700; display: block; }
+        .premium-offer-box .pct-lbl { color: #c99b53; font-size: 32px; font-weight: 900; line-height: 1; }
+        .premium-offer-box .off-lbl { color: #ffffff; font-size: 12px; font-weight: 700; }
+
+        .premium-punchline {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .banner-comments-holder {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-top: 1px dashed rgba(201, 155, 83, 0.3);
+            padding-top: 15px;
+        }
+
+        .banner-comment-card {
+            background: rgba(255, 255, 255, 0.07);
+            border-left: 3px solid #c99b53;
+            padding: 10px 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .b-comment-user {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            gap: 10px;
+        }
+
+        .b-comment-user h4 {
+            font-size: 13px;
+            color: #c99b53;
+            font-weight: 700;
+        }
+
+        .b-comment-user .stars {
+            color: #ffb400;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .b-comment-text {
+            color: #e0e0e0;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .btn-premium-order {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(90deg, #c99b53 0%, #a47a3c 100%);
+            color: #0d0d0d;
+            padding: 12px 35px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            width: 100%;
+            max-width: 250px;
+            transition: transform 0.2s;
+        }
+
+        .btn-premium-order:hover { transform: scale(1.02); }
+
+        .slide-right-image {
+            background-size: cover;
+            background-position: center top;
+            position: relative;
+        }
+
+        .slide-right-image::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, #0d0d0d 0%, rgba(13,13,13,0) 25%);
+        }
+
+        .slider-indicator-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .indicator-line {
+            width: 70px;
+            height: 5px;
+            background-color: #cccccc;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .indicator-line.def-active { background-color: #c99b53; }
+
+        /* হোভার স্লাইডার লজিক */
+        .slider-wrapper:has(.ind-1:hover) #slide1 { display: grid; }
+        .slider-wrapper:has(.ind-1:hover) #slide2 { display: none; }
+        .slider-wrapper:has(.ind-1:hover) #slide3 { display: none; }
+        .slider-wrapper:has(.ind-1:hover) .ind-1 { background-color: #c99b53; transform: scaleY(1.3); }
+        .slider-wrapper:has(.ind-1:hover) .ind-2, .slider-wrapper:has(.ind-1:hover) .ind-3 { background-color: #cccccc; }
+
+        .slider-wrapper:has(.ind-2:hover) #slide2 { display: grid; }
+        .slider-wrapper:has(.ind-2:hover) #slide1 { display: none; }
+        .slider-wrapper:has(.ind-2:hover) #slide3 { display: none; }
+        .slider-wrapper:has(.ind-2:hover) .ind-2 { background-color: #c99b53; transform: scaleY(1.3); }
+        .slider-wrapper:has(.ind-2:hover) .ind-1 { background-color: #cccccc; }
+
+        .slider-wrapper:has(.ind-3:hover) #slide3 { display: grid; }
+        .slider-wrapper:has(.ind-3:hover) #slide1 { display: none; }
+        .slider-wrapper:has(.ind-3:hover) #slide2 { display: none; }
+        .slider-wrapper:has(.ind-3:hover) .ind-3 { background-color: #c99b53; transform: scaleY(1.3); }
+        .slider-wrapper:has(.ind-3:hover) .ind-1 { background-color: #cccccc; }
+
+        @keyframes fadeAnimation {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+
+        /* ==================== ৩. ক্যাটাগরি সেকশন ==================== */
+        .category-section {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .category-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333333;
+            margin-bottom: 20px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #eef2f5;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .category-img-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+
+        .category-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover .category-img-box img {
+            transform: scale(1.06);
+        }
+
+        .category-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #444444;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+
+        /* ==================== ৪. জনপ্রিয় পণ্য সেকশন ==================== */
+        .products-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333333;
+            margin-bottom: 25px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .product-img-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #f7f7f7;
+            overflow: hidden;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .wishlist-btn:hover {
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .discount-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: #d93838;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 10px;
+        }
+
+        .product-info {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .current-price {
+            color: #0091b5;
+        }
+
+        .old-price {
+            color: #999999;
+            text-decoration: line-through;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .product-name {
+            font-size: 14px;
+            color: #333333;
+            font-weight: 600;
+            line-height: 1.4;
+            height: 40px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: auto;
+            padding: 0 12px 12px 12px;
+        }
+
+        .btn-cart, .btn-order {
+            padding: 8px 4px;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 4px;
+            text-decoration: none;
+            border: 1px solid #0091b5;
+            transition: all 0.2s;
+        }
+
+        .btn-cart {
+            background-color: #ffffff;
+            color: #0091b5;
+        }
+
+        .btn-cart:hover {
+            background-color: #f0f9ff;
+        }
+
+        .btn-order {
+            background-color: #0091b5;
+            color: #ffffff;
+        }
+
+        .btn-order:hover {
+            background-color: #007a99;
+        }
+
+        /* ==================== গ্লোবাল রেসপনসিভ মিডিয়া কোয়েরি ==================== */
+        @media (max-width: 1024px) {
+            .premium-slide { min-height: 480px; }
+            .premium-title { font-size: 28px; }
+            .slide-left-content { padding: 20px 25px; }
+        }
+
+        @media (max-width: 950px) {
+            body { padding-top: 195px; }
+            .header-container { flex-wrap: wrap; padding: 10px 15px; gap: 10px; }
+            .search-bar { order: 3; max-width: 100%; }
+            .user-actions { order: 2; }
+            
+            .sub-navbar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .navbar-container { justify-content: flex-start; overflow-x: auto; white-space: nowrap; }
+            .nav-links { gap: 15px; }
+            .social-icons { display: none; }
+
+            .premium-slide { grid-template-columns: 1fr; min-height: auto; }
+            .slide-right-image { height: 280px; order: -1; }
+            .slide-right-image::before { background: linear-gradient(to top, #0d0d0d 0%, rgba(13,13,13,0) 40%); }
+            .slide-left-content { padding: 25px 20px; }
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .premium-title { font-size: 26px; }
+            .premium-offer-box .pct-lbl { font-size: 26px; }
+            .indicator-line { width: 50px; }
+            
+            .category-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                gap: 15px;
+                padding-bottom: 10px;
+            }
+            .category-card {
+                flex: 0 0 140px;
+                scroll-snap-align: start;
+            }
+            .category-title { font-size: 22px; margin-bottom: 15px; }
+
+            .products-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                gap: 12px;
+                padding-bottom: 10px;
+            }
+            .product-card {
+                flex: 0 0 180px;
+                scroll-snap-align: start;
+            }
+            .section-title { font-size: 22px; margin-bottom: 15px; }
+            .product-name { font-size: 13px; height: 36px; }
+            .product-price { font-size: 14px; }
+            .product-actions { padding: 0 8px 8px 8px; gap: 5px; }
+            .btn-cart, .btn-order { font-size: 11px; padding: 6px 2px; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding-top: 185px; }
+            .logo-text h1 { font-size: 18px; }
+            .logo-text p { font-size: 8px; }
+            .auth-links a { font-size: 13px; }
+            .icon-badge { font-size: 19px; }
+            .slide-top-row { flex-direction: row; align-items: center; gap: 10px; }
+            .premium-title { font-size: 22px; }
+            .premium-offer-box { padding: 4px 12px; }
+            .premium-offer-box .pct-lbl { font-size: 22px; }
+            .premium-punchline { font-size: 14px; margin-bottom: 15px; }
+            .b-comment-user h4 { font-size: 12px; }
+            .b-comment-text { font-size: 11px; }
+            .btn-premium-order { max-width: 100%; font-size: 13px; padding: 10px 20px; }
+            .slide-right-image { height: 200px; }
+        }
+
+        /* ==================== মোবাইল রেসপনসিভ অপ্টিমাইজেশন ==================== */
+
+@media (max-width: 600px) {
+    /* হেডার ও সার্চবার */
+    .header-container { padding: 10px; gap: 5px; }
+    .search-bar { width: 100%; order: 3; margin-top: 5px; }
+    .auth-links { font-size: 12px; }
+    
+    /* প্রিমিয়াম স্লাইডার */
+    .premium-slide { min-height: 400px; }
+    .premium-title { font-size: 20px; }
+    .btn-premium-order { width: 100%; padding: 10px; }
+    
+    /* প্রোডাক্ট গ্রিড */
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr); /* মোবাইলে ২ কলাম */
+        gap: 8px;
+    }
+    
+    /* রেজিস্ট্রেশন মডাল (মোবাইল ফ্রেন্ডলি) */
+    #registerModal > div {
+        width: 95% !important;
+        padding: 15px !important;
+        height: 90vh;
+        overflow-y: auto;
+    }
+    #registerModal .flex {
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+    #registerModal .flex > div {
+        width: 100% !important;
+    }
+}
+
+/* স্ক্রোলবার লুকানো কিন্তু ফাংশনাল */
+.sub-navbar, .category-grid, .products-grid {
+    scrollbar-width: none; /* Firefox */
+}
+.sub-navbar::-webkit-scrollbar, 
+.category-grid::-webkit-scrollbar, 
+.products-grid::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+
+    body {
+    width: 1200px; /* ওয়েবসাইটকে ডেস্কটপের মতো ১২০০ পিক্সেল উইডথে স্থির রাখবে */
+    margin: 0 auto; /* পুরো পেজটিকে স্ক্রিনের মাঝখানে রাখবে */
+    overflow-x: auto; /* স্ক্রিন ছোট হলে ডানে-বামে স্ক্রল করার সুবিধা দেবে */
+}
+}
+    </style>
